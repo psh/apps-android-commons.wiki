@@ -2,7 +2,10 @@
 
 At its core, dependency injection is just the principle of `"tell, dont ask"` put into practice; for instance, if a class needs to use an instance of `MediaWikiApi`, it should be handed an instance of the classs rather than reaching out to get it.  This has the effect of decoupling code, making it easier to test and reuse.
 
-We use Dagger 2 as our dependency injection engine.  This page alone wont be enough to answer all of your questions, so you will need to look at the [Dagger user guide](https://google.github.io/dagger/users-guide.html) for the full picture.
+We use Dagger 2 as our dependency injection engine.  This page alone wont be enough to answer all of your questions, so take a look at a couple of great resources:
+
+* "Dependency Injection with Dagger 2" - https://github.com/codepath/android_guides/wiki/Dependency-Injection-with-Dagger-2
+* the Dagger user guide - https://google.github.io/dagger/users-guide.html
 
 ## Dagger configuration 
 
@@ -29,7 +32,7 @@ public class InboxActivity extends BaseActivity {
 }
 ```
 
-The `BaseActivity` class invokes Dagger to get dependencies injected so we'll need to add this new class to the module
+The `BaseActivity` class invokes Dagger to get dependencies injected in its `onCreate()` method.  We'll need to add this new class to the module so that the class can participate in dependency injection.
 
 ```java
 public abstract class ActivityBuilderModule {
